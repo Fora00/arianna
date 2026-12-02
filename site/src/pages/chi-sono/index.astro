@@ -1,0 +1,38 @@
+---
+import Container from "@factory/design-system/components/Container.astro";
+import Section from "@factory/design-system/components/Section.astro";
+import Stack from "@factory/design-system/components/Stack.astro";
+import Heading from "@factory/design-system/components/Heading.astro";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
+import { breadcrumbsLd } from "@factory/common";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "../../site.config.ts";
+import { useLocale } from "../../lib/locale.ts";
+
+/**
+ * "Chi sono": EMPTY on purpose (the user, 2026-12-02) until Arianna sends her
+ * bio, training (where she earned the OMPT), Albo registration number and a
+ * photo. noindex until then: an empty page has nothing to rank for.
+ */
+const { t, lpath } = useLocale(Astro);
+
+const jsonLd = [
+  breadcrumbsLd(site, [{ name: t("nav.home"), path: lpath("/") }, { name: t("about.title") }]),
+];
+---
+
+<BaseLayout title={t("about.title")} jsonLd={jsonLd} noindex>
+  <main id="main">
+    <Section space="md">
+      <Container width="reading">
+        <Stack gap="md" align="start">
+          <Heading level={1} class="font-display">{t("about.title")}</Heading>
+          <PreviewNote block note={t("review.about")} label={t("review.label")}>
+            <p class="text-lg text-ink-muted">{t("about.lead")}</p>
+          </PreviewNote>
+        </Stack>
+      </Container>
+    </Section>
+  </main>
+</BaseLayout>

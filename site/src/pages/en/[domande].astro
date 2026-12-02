@@ -1,0 +1,14 @@
+---
+/**
+ * Preview-only route (English twin, so the language switch never 404s): a production build emits NO page here (getStaticPaths
+ * returns nothing), rather than a hidden or noindexed one. Content in
+ * components/DomandePage.astro.
+ */
+import type { GetStaticPaths } from "astro";
+import { isPreview } from "../../lib/path.ts";
+import DomandePage from "../../components/DomandePage.astro";
+
+export const getStaticPaths = (() => (isPreview ? [{ params: { domande: "domande" } }] : [])) satisfies GetStaticPaths;
+---
+
+<DomandePage />

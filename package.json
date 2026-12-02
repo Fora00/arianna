@@ -1,0 +1,29 @@
+{
+  "name": "arianna-project",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter arianna dev",
+    "build": "pnpm --filter arianna build",
+    "preview": "pnpm --filter arianna preview",
+    "check": "pnpm -r --if-present check",
+    "test": "pnpm -r --if-present test",
+    "budget": "node vendor/scripts/budget.mjs --dist site/dist",
+    "a11y": "node vendor/scripts/a11y.mjs --package arianna --dist site/dist",
+    "vendor:check": "node vendor/scripts/vendor-check.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "golive": "node vendor/scripts/golive.mjs",
+    "responsive": "node vendor/scripts/responsive.mjs --package arianna --dist site/dist"
+  },
+  "devDependencies": {
+    "astro": "^7.4.13",
+    "typescript": "^7.0.2"
+  },
+  "factory": {
+    "stage": "preview"
+  }
+}

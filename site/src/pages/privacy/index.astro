@@ -1,0 +1,49 @@
+---
+import Container from "@factory/design-system/components/Container.astro";
+import Section from "@factory/design-system/components/Section.astro";
+import Stack from "@factory/design-system/components/Stack.astro";
+import Heading from "@factory/design-system/components/Heading.astro";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
+import { breadcrumbsLd } from "@factory/common";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site, practice } from "../../site.config.ts";
+import { useLocale } from "../../lib/locale.ts";
+
+/**
+ * Privacy notice (GDPR art. 13). The site has no cookies, forms or analytics,
+ * and self-hosts its font, so the only processing is the email a patient sends.
+ * Written by us as a standard text: Arianna is the controller and must approve
+ * it (review mark). Revisit the "Hosting" paragraph when the host is chosen.
+ */
+const { t, lpath } = useLocale(Astro);
+const sections = ["controller", "site", "email", "retention", "hosting", "rights"] as const;
+const jsonLd = [breadcrumbsLd(site, [{ name: t("nav.home"), path: lpath("/") }, { name: t("privacy.title") }])];
+---
+
+<BaseLayout title={t("privacy.title")} description={t("privacy.lead")} jsonLd={jsonLd}>
+  <main id="main">
+    <Section space="md">
+      <Container width="reading">
+        <PreviewNote block note={t("review.privacy")} label={t("review.label")}>
+          <Stack gap="md" align="start">
+            <Heading level={1} class="font-display">{t("privacy.title")}</Heading>
+            <p class="text-lg text-ink-muted text-pretty">{t("privacy.lead")}</p>
+            {
+              sections.map((key) => (
+                <section class="grid gap-2">
+                  <Heading level={2} class="font-display text-xl!">{t(`privacy.${key}Title`)}</Heading>
+                  <p class="text-pretty">{t(`privacy.${key}Body`)}</p>
+                </section>
+              ))
+            }
+            <p>
+              {t("privacy.contact")}{" "}
+              <PreviewNote note={t("review.email")} label={t("review.label")}><a href={`mailto:${practice.email}`}>{practice.email}</a></PreviewNote>
+            </p>
+          </Stack>
+        </PreviewNote>
+      </Container>
+    </Section>
+  </main>
+</BaseLayout>

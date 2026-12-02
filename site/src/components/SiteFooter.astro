@@ -1,0 +1,33 @@
+---
+import Container from "@factory/design-system/components/Container.astro";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
+import { site, practice } from "../site.config.ts";
+import { useLocale } from "../lib/locale.ts";
+import { isPreview } from "../lib/path.ts";
+
+const { t, href } = useLocale(Astro);
+const label = t("review.label");
+const year = new Date().getFullYear();
+const a = practice.address;
+---
+
+<footer class="mt-auto border-t border-line py-10">
+  <Container>
+    <div class="flex flex-col gap-1 text-sm text-ink-muted">
+      <p class="font-semibold text-ink">{site.name} — Fisioterapista OMPT</p>
+      <p>{a.streetAddress}, {a.postalCode} {a.addressLocality}</p>
+      <p>
+        <a href={`tel:${practice.phone.replaceAll(" ", "")}`} class="text-ink-muted">{practice.phoneDisplay}</a>
+        {" · "}<PreviewNote note={t("review.email")} label={label}><a href={`mailto:${practice.email}`} class="text-ink-muted">{practice.email}</a></PreviewNote>
+      </p>
+      <!-- P.IVA and Albo number: shown only for review until confirmed (plan/BRIEF.md). -->
+      {isPreview && (
+        <p>
+          <PreviewNote note={t("review.vat")} label={label}>{`${t("footer.vat")} ${practice.vat}`}</PreviewNote>
+          {" · "}<PreviewNote note={t("review.albo")} label={label}>{t("footer.albo")}</PreviewNote>
+        </p>
+      )}
+      <p>© {year} {site.name} · <a href={href("/privacy/")} class="text-ink-muted">{t("nav.privacy")}</a></p>
+    </div>
+  </Container>
+</footer>

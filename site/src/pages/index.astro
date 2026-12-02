@@ -1,0 +1,116 @@
+---
+import Container from "@factory/design-system/components/Container.astro";
+import Section from "@factory/design-system/components/Section.astro";
+import Stack from "@factory/design-system/components/Stack.astro";
+import Heading from "@factory/design-system/components/Heading.astro";
+import Button from "@factory/design-system/components/Button.astro";
+import ExternalLink from "@factory/design-system/components/ExternalLink.astro";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
+
+import { Image, getImage } from "astro:assets";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import studio from "../assets/images/studio-dal-volantino.png";
+import drawing from "../assets/images/disegno-dal-volantino.png";
+import { practice, bookingMailto, mapsUrl } from "../site.config.ts";
+import { useLocale } from "../lib/locale.ts";
+import { isPreview } from "../lib/path.ts";
+
+/**
+ * Home, it + en (pages/en/index.astro renders this same file).
+ * Copy is the flyer's own, kept informative on purpose: Italian health
+ * advertising must inform, not promote (L. 145/2018 c. 525 — plan/BRIEF.md).
+ * No promises of results, no offers, no testimonials.
+ */
+const { t, lang } = useLocale(Astro);
+const label = t("review.label");
+const a = practice.address;
+const services = ["postTrauma", "manual", "functional"] as const;
+
+// The flyer's line drawing, used as a CSS mask so it is painted in the text
+// colour (slate in light mode, cream in dark). Decorative: no alt, aria-hidden.
+// Both images are cut from a screenshot of the flyer until Arianna sends the
+// originals (plan/ROADMAP.md) — hence the review marks.
+const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" });
+---
+
+<BaseLayout title={t("home.title")} description={`${t("home.lead")} ${t("home.intro")}`} bareTitle>
+  <main id="main">
+    <Section space="lg">
+      <Container>
+        <div class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+          <Stack gap="md" align="start">
+            <p class="text-lg text-ink-muted">{t("home.eyebrow")}</p>
+            <Heading level={1} class="font-display font-bold uppercase tracking-wide max-[400px]:text-3xl">{t("home.heading")}</Heading>
+            <p class="max-w-reading text-xl font-semibold text-ink-muted text-pretty">{t("home.lead")}</p>
+            <p class="max-w-reading text-lg text-pretty">
+              {lang === "en" ? <PreviewNote note={t("review.translation")} label={label}>{t("home.intro")}</PreviewNote> : t("home.intro")}
+            </p>
+            <Button href={bookingMailto(t("home.bookSubject"))}>{t("home.bookCta")}</Button>
+          </Stack>
+          <PreviewNote block note={t("review.drawing")} label={label} class="hidden md:block">
+            <div
+              aria-hidden="true"
+              class="hidden aspect-[410/572] w-56 bg-ink md:block lg:w-64"
+              style={`mask: url("${drawingMask.src}") center / contain no-repeat; -webkit-mask: url("${drawingMask.src}") center / contain no-repeat;`}
+            ></div>
+          </PreviewNote>
+        </div>
+      </Container>
+    </Section>
+
+    <Section space="md" tone="muted">
+      <Container>
+        <div class="grid items-center gap-10 md:grid-cols-2">
+          <PreviewNote block note={t("review.photo")} label={label} class="w-fit">
+            <Image
+              src={studio}
+              alt={t("home.photoAlt")}
+              width={462}
+              height={625}
+              widths={[320, 462]}
+              sizes="(min-width: 768px) 462px, 100vw"
+              format="avif"
+              loading="lazy"
+              class="h-auto w-full max-w-sm rounded-md"
+            />
+          </PreviewNote>
+          <Stack gap="md" align="start">
+            <Heading level={2} class="font-display">{t("home.servicesTitle")}</Heading>
+            <ul class="grid gap-3 pl-5 text-lg">
+              {services.map((key) => <li>{t(`home.services.${key}`)}</li>)}
+            </ul>
+          </Stack>
+        </div>
+      </Container>
+    </Section>
+
+    <Section space="md" id="prenota">
+      <Container>
+        <div class="grid gap-10 md:grid-cols-2">
+          <Stack gap="sm" align="start">
+            <Heading level={2} class="font-display">{t("home.bookTitle")}</Heading>
+            <p class="max-w-reading text-pretty">{t("home.bookText")}</p>
+            <Button href={bookingMailto(t("home.bookSubject"))}>{t("home.bookCta")}</Button>
+          </Stack>
+          <Stack gap="sm" align="start">
+            <Heading level={2} class="font-display">{t("home.where")}</Heading>
+            <address class="not-italic">
+              {a.streetAddress}<br />
+              {a.postalCode} {a.addressLocality}
+            </address>
+            <p>
+              <ExternalLink href={mapsUrl} icon newTabLabel={t("home.mapsNote")}>{t("home.maps")}</ExternalLink>
+            </p>
+            {isPreview && <p><PreviewNote note={t("review.directions")} label={label}>{lang === "en" ? "How to get here: ____" : "Come arrivare: ____"}</PreviewNote></p>}
+            <p>
+              {t("home.phone")}: <a href={`tel:${practice.phone.replaceAll(" ", "")}`}>{practice.phoneDisplay}</a><br />
+              Email: <PreviewNote note={t("review.email")} label={label}><a href={`mailto:${practice.email}`}>{practice.email}</a></PreviewNote>
+            </p>
+            {isPreview && <p><PreviewNote note={t("review.hours")} label={label}>{t("home.hours")}</PreviewNote></p>}
+          </Stack>
+        </div>
+      </Container>
+    </Section>
+  </main>
+</BaseLayout>

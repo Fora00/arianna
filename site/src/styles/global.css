@@ -1,0 +1,44 @@
+/*
+ * Arianna Tomelleri — brand tokens.
+ *
+ * Sampled by eye from her flyer (2026-12): slate-blue type on a warm cream
+ * paper, a halftone of teal dots, Barlow headings. PROVISIONAL until she
+ * supplies a logo or brand file. Contrast is checked by `pnpm a11y`:
+ * accent-600 carries white text in light mode, accent-400 carries dark text in
+ * dark mode (plan/CONVENTIONS.md → Tokens).
+ *
+ * Order is load-bearing: the design system declares the primitives, then this
+ * file overrides them. No `@source` line here on purpose — theme.css has one.
+ */
+@import "@factory/design-system/theme.css";
+@import "@factory/design-system/base.css";
+
+@theme {
+  /* Neutrals: cream paper (50–200) into the flyer's slate blue (500–950). */
+  --color-brand-50: oklch(0.972 0.008 85);
+  --color-brand-100: oklch(0.946 0.01 85);
+  --color-brand-200: oklch(0.9 0.012 100);
+  --color-brand-300: oklch(0.83 0.016 220);
+  --color-brand-400: oklch(0.72 0.024 228);
+  --color-brand-500: oklch(0.6 0.032 230);
+  --color-brand-600: oklch(0.5 0.036 232);
+  --color-brand-700: oklch(0.43 0.038 234);
+  --color-brand-800: oklch(0.34 0.034 236);
+  --color-brand-900: oklch(0.27 0.03 238);
+  --color-brand-950: oklch(0.2 0.024 240);
+
+  /* Teal: the flyer's halftone dots, deepened where it carries text. */
+  --color-accent-50: oklch(0.975 0.012 190);
+  --color-accent-100: oklch(0.945 0.025 190);
+  --color-accent-200: oklch(0.89 0.045 190);
+  --color-accent-300: oklch(0.82 0.06 192);
+  --color-accent-400: oklch(0.74 0.075 194);
+  --color-accent-500: oklch(0.6 0.08 196);
+  --color-accent-600: oklch(0.47 0.075 200);
+  --color-accent-700: oklch(0.4 0.068 202);
+  --color-accent-800: oklch(0.33 0.058 204);
+  --color-accent-900: oklch(0.27 0.048 206);
+  --color-accent-950: oklch(0.21 0.038 208);
+
+  --font-display: var(--font-barlow), system-ui, sans-serif;
+}

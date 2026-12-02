@@ -1,0 +1,81 @@
+{
+  "nav": {
+    "skip": "Vai al contenuto",
+    "main": "Principale",
+    "home": "Home",
+    "about": "Chi sono",
+    "book": "Prenota",
+    "otherLanguage": "Passa all'inglese",
+    "privacy": "Privacy",
+    "questions": "Domande per Arianna"
+  },
+  "home": {
+    "title": "Arianna Tomelleri — Fisioterapista OMPT a Verona",
+    "eyebrow": "Arianna Tomelleri",
+    "heading": "Fisioterapista OMPT",
+    "lead": "Specializzata nella riabilitazione dei disordini muscolo-scheletrici.",
+    "intro": "Mal di schiena, dolori cervicali, il recupero dopo un infortunio: insieme cerchiamo di capire da dove nasce il problema e costruiamo un percorso per tornare a muoverti senza dolore e in sicurezza.",
+    "servicesTitle": "Di cosa mi occupo",
+    "services": {
+      "postTrauma": "Riabilitazione post-traumatica",
+      "manual": "Terapia manuale",
+      "functional": "Rieducazione funzionale"
+    },
+    "bookTitle": "Prenotare un primo consulto",
+    "bookText": "Scrivimi una email: ti rispondo per fissare il primo appuntamento. Puoi anche chiamarmi.",
+    "bookCta": "Scrivi una email",
+    "bookSubject": "Richiesta primo consulto",
+    "where": "Dove ricevo",
+    "phone": "Telefono",
+    "hours": "Orari: ____",
+    "photoAlt": "Lo studio: un lettino da fisioterapia blu, una scrivania e una finestra luminosa.",
+    "maps": "Apri in Google Maps",
+    "mapsNote": "si apre in una nuova finestra"
+  },
+  "about": {
+    "title": "Chi sono",
+    "lead": "Questa pagina è in preparazione."
+  },
+  "footer": {
+    "vat": "P.IVA",
+    "albo": "Iscrizione Albo n. ____"
+  },
+  "review": {
+    "label": "Da completare",
+    "email": "Qui ci va la tua mail per i pazienti. Sul volantino c'è solo la PEC, che però non va bene per farsi scrivere.",
+    "vat": "Mi sa che sul volantino manca una cifra nella P.IVA (sono 10, dovrebbero essere 11). Me la ricontrolli?",
+    "albo": "Mi serve il tuo numero di iscrizione all'Albo, va messo sul sito.",
+    "hours": "Che orari fai? E vai anche a domicilio?",
+    "directions": "Come ci si arriva? Parcheggio, bus, piano, citofono… due righe per chi viene la prima volta.",
+    "about": "Qui va la parte su di te: cosa hai studiato, dove hai fatto l'OMPT, da quanto lavori. E se ti va una foto.",
+    "photo": "La foto l'ho presa dal volantino. Se mi mandi l'originale viene molto meglio.",
+    "drawing": "Anche il disegno l'ho preso dal volantino. Ce l'hai in alta risoluzione?",
+    "privacy": "Questo testo l'ho scritto io partendo da uno standard. Dagli un'occhiata, visto che la titolare sei tu.",
+    "translation": "L'inglese l'ho tradotto io, meglio se lo fa rileggere qualcuno.",
+    "questionsLink": "Questa pagina la vedi solo tu: ci sono tutte le cose che mi servono."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "Informativa sul trattamento dei dati personali (art. 13 del Regolamento UE 2016/679, GDPR).",
+    "controllerTitle": "Titolare del trattamento",
+    "controllerBody": "Arianna Tomelleri, fisioterapista, Via Murari Brà 38, 37136 Verona.",
+    "siteTitle": "Cosa raccoglie questo sito",
+    "siteBody": "Nessun cookie, nessun modulo, nessuna statistica di visita. I caratteri tipografici sono ospitati sul sito stesso: aprendo le pagine il tuo browser non contatta Google né altri servizi.",
+    "emailTitle": "Se mi scrivi un'email",
+    "emailBody": "Uso il tuo nome, il tuo indirizzo email e il contenuto del messaggio solo per risponderti e fissare un appuntamento. Ti chiedo di non inviare per email referti o altre informazioni sulla tua salute: ne parliamo in studio.",
+    "retentionTitle": "Per quanto tempo",
+    "retentionBody": "Conservo le email per il tempo necessario a risponderti e, se inizi un percorso, per quanto richiesto dagli obblighi di legge legati alla prestazione sanitaria.",
+    "hostingTitle": "Hosting",
+    "hostingBody": "Il sito è pubblicato su GitHub Pages (GitHub, Inc.), che può registrare l'indirizzo IP dei visitatori per motivi di sicurezza e funzionamento del servizio.",
+    "rightsTitle": "I tuoi diritti",
+    "rightsBody": "Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, di correggerli o cancellarli, di limitarne il trattamento o di opporti, scrivendo all'indirizzo qui sotto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).",
+    "contact": "Per qualsiasi richiesta sulla privacy:"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "body": "Questa pagina non esiste o è stata spostata.",
+    "home": "Torna alla home",
+    "bodyEn": "This page does not exist or has moved.",
+    "homeEn": "Back to the home page"
+  }
+}

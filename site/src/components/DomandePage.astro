@@ -1,0 +1,60 @@
+---
+import Container from "@factory/design-system/components/Container.astro";
+import Section from "@factory/design-system/components/Section.astro";
+import Stack from "@factory/design-system/components/Stack.astro";
+import Heading from "@factory/design-system/components/Heading.astro";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { i18n } from "../i18n/dictionaries.ts";
+import { url } from "../lib/path.ts";
+import { gruppi } from "../data/domande.ts";
+
+/**
+ * "Domande per Arianna": every open question in one page, preview only (the
+ * routes `pages/[domande].astro` and `pages/en/[domande].astro` emit it only
+ * when `isPreview`). Italian on both languages: it speaks to Arianna.
+ */
+const t = i18n.useTranslations("it");
+const testo = (d: { review?: string; text?: string }) => (d.review ? t(`review.${d.review}`) : (d.text ?? ""));
+const totale = gruppi.reduce((n, g) => n + g.domande.length, 0);
+---
+
+<BaseLayout title="Domande per Arianna" noindex>
+  <main id="main" lang="it">
+    <Section space="md">
+      <Container width="reading">
+        <Stack gap="lg" align="start">
+          <Stack gap="sm" align="start">
+            <Heading level={1} class="font-display">Domande per Arianna</Heading>
+            <p class="text-lg text-pretty">
+              Ciao Arianna, qui ho messo tutto quello che mi serve per finire il sito ({totale} cose). Questa pagina la vedi solo tu, sul sito vero non ci sarà.
+            </p>
+            <p class="text-pretty">Le parti da sistemare sono segnate in rosso: se tocchi l'occhio vedi cosa manca.</p>
+            <p class="text-ink-muted text-pretty">Rispondimi come ti viene più comodo, anche con un vocale.</p>
+          </Stack>
+          {
+            gruppi.map((g, gi) => (
+              <section class="grid w-full gap-3">
+                <Heading level={2} class="font-display text-2xl!">{gi + 1}. {g.titolo}</Heading>
+                {g.intro && <p class="text-ink-muted text-pretty">{g.intro}</p>}
+                <ol class="grid list-decimal gap-3 pl-6">
+                  {g.domande.map((d) => (
+                    <li class="text-pretty">
+                      {testo(d)}
+                      {d.page && (
+                        <>
+                          {" "}
+                          <a href={url(d.page)} class="whitespace-nowrap text-sm">Vedi sul sito →</a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))
+          }
+        </Stack>
+      </Container>
+    </Section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,81 @@
+{
+  "nav": {
+    "skip": "Skip to content",
+    "main": "Main",
+    "home": "Home",
+    "about": "About",
+    "book": "Book",
+    "otherLanguage": "Switch to Italian",
+    "privacy": "Privacy",
+    "questions": "Domande per Arianna"
+  },
+  "home": {
+    "title": "Arianna Tomelleri — OMPT Physiotherapist in Verona",
+    "eyebrow": "Arianna Tomelleri",
+    "heading": "OMPT Physiotherapist",
+    "lead": "Specialised in the rehabilitation of musculoskeletal disorders.",
+    "intro": "Low back pain, neck pain, recovering after an injury: together we work out where the problem comes from and build a plan to get you moving again without pain and safely.",
+    "servicesTitle": "What I treat",
+    "services": {
+      "postTrauma": "Post-traumatic rehabilitation",
+      "manual": "Manual therapy",
+      "functional": "Functional re-education"
+    },
+    "bookTitle": "Booking a first consultation",
+    "bookText": "Send me an email and I will reply to arrange your first appointment. You can also call me.",
+    "bookCta": "Send an email",
+    "bookSubject": "First consultation request",
+    "where": "Where I see patients",
+    "phone": "Phone",
+    "hours": "Hours: ____",
+    "photoAlt": "The practice room: a blue treatment table, a desk and a bright window.",
+    "maps": "Open in Google Maps",
+    "mapsNote": "opens in a new window"
+  },
+  "about": {
+    "title": "About me",
+    "lead": "This page is being prepared."
+  },
+  "footer": {
+    "vat": "VAT no.",
+    "albo": "Professional register no. ____"
+  },
+  "review": {
+    "label": "Da completare",
+    "email": "Qui ci va la tua mail per i pazienti. Sul volantino c'è solo la PEC, che però non va bene per farsi scrivere.",
+    "vat": "Mi sa che sul volantino manca una cifra nella P.IVA (sono 10, dovrebbero essere 11). Me la ricontrolli?",
+    "albo": "Mi serve il tuo numero di iscrizione all'Albo, va messo sul sito.",
+    "hours": "Che orari fai? E vai anche a domicilio?",
+    "directions": "Come ci si arriva? Parcheggio, bus, piano, citofono… due righe per chi viene la prima volta.",
+    "about": "Qui va la parte su di te: cosa hai studiato, dove hai fatto l'OMPT, da quanto lavori. E se ti va una foto.",
+    "photo": "La foto l'ho presa dal volantino. Se mi mandi l'originale viene molto meglio.",
+    "drawing": "Anche il disegno l'ho preso dal volantino. Ce l'hai in alta risoluzione?",
+    "privacy": "Questo testo l'ho scritto io partendo da uno standard. Dagli un'occhiata, visto che la titolare sei tu.",
+    "translation": "L'inglese l'ho tradotto io, meglio se lo fa rileggere qualcuno.",
+    "questionsLink": "Questa pagina la vedi solo tu: ci sono tutte le cose che mi servono."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "How personal data is handled (art. 13 of EU Regulation 2016/679, GDPR).",
+    "controllerTitle": "Data controller",
+    "controllerBody": "Arianna Tomelleri, physiotherapist, Via Murari Brà 38, 37136 Verona, Italy.",
+    "siteTitle": "What this website collects",
+    "siteBody": "No cookies, no forms, no visitor statistics. The fonts are hosted on this website itself: opening a page does not make your browser contact Google or any other service.",
+    "emailTitle": "If you email me",
+    "emailBody": "I use your name, email address and message only to reply and arrange an appointment. Please do not send medical reports or other health information by email: we will discuss them at the practice.",
+    "retentionTitle": "How long",
+    "retentionBody": "I keep emails for as long as needed to reply and, if you start treatment, for as long as the legal obligations of a healthcare service require.",
+    "hostingTitle": "Hosting",
+    "hostingBody": "This website is published on GitHub Pages (GitHub, Inc.), which may log visitors' IP addresses for security and to run the service.",
+    "rightsTitle": "Your rights",
+    "rightsBody": "You can ask at any time to access, correct or delete your data, to restrict its processing or to object, by writing to the address below. You can also lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).",
+    "contact": "For any privacy request:"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "Questa pagina non esiste o è stata spostata.",
+    "home": "Torna alla home",
+    "bodyEn": "This page does not exist or has moved.",
+    "homeEn": "Back to the home page"
+  }
+}
