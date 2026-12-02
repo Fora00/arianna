@@ -2,8 +2,9 @@
 
 The site of **Arianna Tomelleri**, fisioterapista OMPT in Verona (Via Murari Brà 38):
 rehabilitation of musculoskeletal disorders — back and neck pain, recovery after
-an injury. Italian + English. No domain, no repo and no deploy yet (`.github/workflows/deploy.yml` is ready, not pushed): everything is
-local and every page carries a placeholder `siteUrl` (`https://arianna.example`).
+an injury. Italian + English. No domain yet. Repo **`Fora00/arianna` (public)**; every push to `main` deploys the noindex
+preview https://fora00.github.io/arianna/ (`.github/workflows/deploy.yml`), with the red review marks and
+`/domande/` for Arianna. Without `SITE_ORIGIN` the `siteUrl` is the placeholder `https://arianna.example`.
 A standalone repo built from the **website factory**: everything needed to
 install, check and build is inside this folder.
 

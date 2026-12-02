@@ -17,7 +17,8 @@
     "vendor:check": "node vendor/scripts/vendor-check.mjs",
     "prepare": "git config core.hooksPath .githooks || true",
     "golive": "node vendor/scripts/golive.mjs",
-    "responsive": "node vendor/scripts/responsive.mjs --package arianna --dist site/dist"
+    "responsive": "node vendor/scripts/responsive.mjs --package arianna --dist site/dist",
+    "repo:check": "node vendor/scripts/repo-check.mjs"
   },
   "devDependencies": {
     "astro": "^7.4.13",
