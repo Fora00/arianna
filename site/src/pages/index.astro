@@ -34,7 +34,7 @@ const services = ["postTrauma", "manual", "functional"] as const;
 const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" });
 ---
 
-<BaseLayout title={t("home.title")} description={`${t("home.lead")} ${t("home.intro")}`} bareTitle>
+<BaseLayout title={t("home.title")} bareTitle>
   <main id="main">
     <Section space="lg">
       <Container>
@@ -48,13 +48,16 @@ const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" })
             </p>
             <Button href={bookingMailto(t("home.bookSubject"))}>{t("home.bookCta")}</Button>
           </Stack>
-          <PreviewNote block note={t("review.drawing")} label={label} class="hidden md:block">
+          {/* The wrapper hides note and drawing together: PreviewNote's own display beats a `hidden` passed to it. */}
+          <div class="hidden md:block">
+          <PreviewNote block note={t("review.drawing")} label={label}>
             <div
               aria-hidden="true"
-              class="hidden aspect-[410/572] w-56 bg-ink md:block lg:w-64"
+              class="aspect-[410/572] w-56 bg-ink lg:w-64"
               style={`mask: url("${drawingMask.src}") center / contain no-repeat; -webkit-mask: url("${drawingMask.src}") center / contain no-repeat;`}
             ></div>
           </PreviewNote>
+          </div>
         </div>
       </Container>
     </Section>
@@ -77,7 +80,7 @@ const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" })
           </PreviewNote>
           <Stack gap="md" align="start">
             <Heading level={2} class="font-display">{t("home.servicesTitle")}</Heading>
-            <ul class="grid gap-3 pl-5 text-lg">
+            <ul class="grid list-disc gap-3 pl-5 text-lg">
               {services.map((key) => <li>{t(`home.services.${key}`)}</li>)}
             </ul>
           </Stack>
@@ -91,7 +94,10 @@ const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" })
           <Stack gap="sm" align="start">
             <Heading level={2} class="font-display">{t("home.bookTitle")}</Heading>
             <p class="max-w-reading text-pretty">{t("home.bookText")}</p>
-            <Button href={bookingMailto(t("home.bookSubject"))}>{t("home.bookCta")}</Button>
+            <div class="flex flex-wrap gap-3">
+              <Button href={bookingMailto(t("home.bookSubject"))}>{t("home.bookCta")}</Button>
+              <Button href={`tel:${practice.phone.replaceAll(" ", "")}`} variant="secondary">{`${t("home.callCta")} ${practice.phoneDisplay}`}</Button>
+            </div>
           </Stack>
           <Stack gap="sm" align="start">
             <Heading level={2} class="font-display">{t("home.where")}</Heading>

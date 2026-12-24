@@ -3,6 +3,12 @@ import { defineSiteConfig } from "@factory/common";
 // "" on a real domain, "/<repo>" on the GitHub Pages preview (astro.config.mjs reads the same variable).
 const base = (globalThis.process?.env?.SITE_BASE ?? "/").replace(/\/$/, "");
 
+/** Who, what, where: the one wording for meta description and JSON-LD, per language. */
+export const descriptions = {
+  it: "Fisioterapista OMPT a Verona, specializzata nella riabilitazione dei disordini muscolo-scheletrici: mal di schiena, dolori cervicali, recupero dopo un infortunio.",
+  en: "OMPT physiotherapist in Verona, specialised in the rehabilitation of musculoskeletal disorders: back pain, neck pain, recovery after an injury.",
+} as const;
+
 /**
  * PLACEHOLDER DOMAIN — must be replaced before launch.
  *
@@ -16,8 +22,7 @@ export const site = defineSiteConfig({
   // SITE_ORIGIN is set by the Pages workflow (https://fora00.github.io), so the
   // preview's canonical/og:image point at the preview itself.
   siteUrl: globalThis.process?.env?.SITE_ORIGIN || "https://arianna.example",
-  description:
-    "Fisioterapista OMPT a Verona, specializzata nella riabilitazione dei disordini muscolo-scheletrici: mal di schiena, dolori cervicali, recupero dopo un infortunio.",
+  description: descriptions.it,
 
   locales: {
     default: "it",

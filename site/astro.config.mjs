@@ -35,10 +35,9 @@ export default defineConfig({
       : [
           sitemap({
             i18n: sitemapI18nConfig(site, { locales: [...builtLocales] }),
-            // `sitemapFilter` sees URLs, not frontmatter, so a `noindex` page still
-            // slips in (ROADMAP Phase 5). A thank-you page has nothing to rank for;
-            // excluding it by hand is harmless on sites that have none.
-            filter: (page) => sitemapFilter(site, [...builtLocales])(page) && !page.includes("/grazie/"),
+            // `sitemapFilter` sees URLs, not `noindex`. "Chi sono" is empty and noindex
+            // until Arianna's bio lands: drop this exclusion together with that noindex.
+            filter: (page) => sitemapFilter(site, [...builtLocales])(page) && !page.includes("/chi-sono/"),
           }),
         ],
 

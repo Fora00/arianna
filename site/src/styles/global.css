@@ -42,3 +42,12 @@
 
   --font-display: var(--font-barlow), system-ui, sans-serif;
 }
+
+/* A plain link in the page (phone, email) must look like one: the reset leaves it as body text. */
+@layer base {
+  :where(main) a:not([class]) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

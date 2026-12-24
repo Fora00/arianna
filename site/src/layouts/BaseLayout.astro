@@ -7,7 +7,7 @@ import type { JsonLdNode, SocialImage } from "@factory/common";
 
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { site, builtLocales, practice } from "../site.config.ts";
+import { site as baseSite, descriptions, builtLocales, practice } from "../site.config.ts";
 import { i18n } from "../i18n/dictionaries.ts";
 import { url, isDemo } from "../lib/path.ts";
 import "../styles/global.css";
@@ -33,6 +33,8 @@ interface Props {
 const { title, description, bareTitle = false, jsonLd = [], image, noindex = false } = Astro.props;
 
 const locale = i18n.localeFrom(Astro.url.pathname);
+// Same site, described in the page's language (meta description and JSON-LD).
+const site = { ...baseSite, description: descriptions[locale === "en" ? "en" : "it"] };
 const { path } = i18n.stripLocale(Astro.url.pathname);
 const t = i18n.useTranslations(locale);
 

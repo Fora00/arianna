@@ -14,7 +14,7 @@ const a = practice.address;
 <footer class="mt-auto border-t border-line py-10">
   <Container>
     <div class="flex flex-col gap-1 text-sm text-ink-muted">
-      <p class="font-semibold text-ink">{site.name} — Fisioterapista OMPT</p>
+      <p class="font-semibold text-ink">{site.name} — {t("home.heading")}</p>
       <p>{a.streetAddress}, {a.postalCode} {a.addressLocality}</p>
       <p>
         <a href={`tel:${practice.phone.replaceAll(" ", "")}`} class="text-ink-muted">{practice.phoneDisplay}</a>
