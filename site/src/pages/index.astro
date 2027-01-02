@@ -36,11 +36,11 @@ const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" })
 
 <BaseLayout title={t("home.title")} bareTitle>
   <main id="main">
-    <Section space="lg">
+    <Section space="lg" class="relative overflow-hidden">
       <Container>
         <div class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
           <Stack gap="md" align="start">
-            <p class="text-lg text-ink-muted">{t("home.eyebrow")}</p>
+            <p class="font-display text-2xl font-semibold text-ink-muted sm:text-3xl">{t("home.eyebrow")}</p>
             <Heading level={1} class="font-display font-bold uppercase tracking-wide max-[400px]:text-3xl">{t("home.heading")}</Heading>
             <p class="max-w-reading text-xl font-semibold text-ink-muted text-pretty">{t("home.lead")}</p>
             <p class="max-w-reading text-lg text-pretty">
@@ -48,12 +48,15 @@ const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" })
             </p>
             <Button href={bookingMailto(t("home.bookSubject"))}>{t("home.bookCta")}</Button>
           </Stack>
-          {/* The wrapper hides note and drawing together: PreviewNote's own display beats a `hidden` passed to it. */}
-          <div class="hidden md:block">
+          {/* On a phone the figure stands small on the section's bottom edge, right of the
+              button (as on the flyer); from md it has its own column. The flyer's dots fade
+              out behind it. */}
+          <div class="absolute right-5 bottom-0 sm:right-8 md:relative md:right-auto">
+          <div aria-hidden="true" class="dots dots-halo absolute -inset-x-6 top-0 -bottom-6 md:-inset-10"></div>
           <PreviewNote block note={t("review.drawing")} label={label}>
             <div
               aria-hidden="true"
-              class="aspect-[410/572] w-56 bg-ink lg:w-64"
+              class="relative aspect-[410/572] w-28 bg-ink md:w-56 lg:w-64"
               style={`mask: url("${drawingMask.src}") center / contain no-repeat; -webkit-mask: url("${drawingMask.src}") center / contain no-repeat;`}
             ></div>
           </PreviewNote>
@@ -80,15 +83,17 @@ const drawingMask = await getImage({ src: drawing, width: 410, format: "webp" })
           </PreviewNote>
           <Stack gap="md" align="start">
             <Heading level={2} class="font-display">{t("home.servicesTitle")}</Heading>
-            <ul class="grid list-disc gap-3 pl-5 text-lg">
-              {services.map((key) => <li>{t(`home.services.${key}`)}</li>)}
+            <ul class="w-full list-none divide-y divide-line border-y border-line p-0">
+              {services.map((key) => <li class="py-5 font-display text-2xl font-semibold text-balance lg:text-3xl">{t(`home.services.${key}`)}</li>)}
             </ul>
           </Stack>
         </div>
       </Container>
     </Section>
 
-    <Section space="md" id="prenota">
+    <Section space="md" id="prenota" class="relative">
+      {/* Only inside the section's bottom padding, so the dots never run under text. */}
+      <div aria-hidden="true" class="dots dots-edge absolute right-0 bottom-0 h-14 w-2/3 sm:h-20 md:w-1/2"></div>
       <Container>
         <div class="grid gap-10 md:grid-cols-2">
           <Stack gap="sm" align="start">

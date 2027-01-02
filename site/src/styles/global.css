@@ -51,3 +51,18 @@
     text-underline-offset: 2px;
   }
 }
+
+/* The flyer's teal halftone, in two places only: behind the drawing and on the booking
+   section's bottom edge (pages/index.astro). Decorative, never under text. */
+@layer components {
+  .dots {
+    pointer-events: none;
+    background: radial-gradient(circle, color-mix(in oklab, var(--accent) 38%, transparent) 2px, transparent 2.6px) 0 0 / 11px 11px;
+  }
+  .dots-halo {
+    mask-image: radial-gradient(closest-side, #000 25%, transparent);
+  }
+  .dots-edge {
+    mask-image: radial-gradient(ellipse farthest-side at 100% 100%, #000 15%, transparent);
+  }
+}
